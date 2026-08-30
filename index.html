@@ -4,13 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- Google Search Console Verification Tag -->
+    <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="H4mJ97tyRrqapbw3aXNiscb71npw5YnZZqFCHgtwyC0" />
 
     <!-- SEO Meta Tags -->
-    <title>HMDBD - Free Movies, TV Shows & Streaming Platform</title>
-    <meta name="description" content="Welcome to HMDBD. Watch and discover the latest trending movies, Hollywood hits, TV shows, and entertainment online for free.">
-    <meta name="keywords" content="HMDBD, hmdbd movies, free movie streaming, watch tv shows online, latest hollywood movies, hd movies">
+    <title>HMDBD - Spatial Movie Experience</title>
+    <meta name="description" content="Watch and discover the latest trending movies, TV shows, and entertainment online for free on HMDBD.">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -19,9 +18,10 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: "#f97316",
-                        textMain: "#ffffff",
-                        textMuted: "rgba(255,255,255,0.7)",
+                        brand: "#9333ea", /* Purple accent from the image */
+                        glass: "rgba(30, 30, 35, 0.4)",
+                        glassDark: "rgba(10, 10, 15, 0.6)",
+                        borderGlass: "rgba(255, 255, 255, 0.15)",
                     }
                 }
             }
@@ -29,208 +29,195 @@
     </script>
 
     <style>
+        /* Halka Black Room Background */
         body {
-            /* Beautiful living room background for the glass refraction effect */
-            background-image: url('https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000&auto=format&fit=crop');
+            background-color: #0f0f13;
+            background-image: 
+                linear-gradient(to bottom, rgba(15, 15, 19, 0.8), rgba(15, 15, 19, 0.9)),
+                url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=2000&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             color: #fff;
+            font-family: 'Inter', system-ui, sans-serif;
         }
 
         .hide-scroll::-webkit-scrollbar { display: none; }
         .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
         
-        /* Advanced Glassmorphism */
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        /* Core Glassmorphism */
+        .glass-window {
+            background: rgba(25, 25, 30, 0.45);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             transition: all 0.3s ease;
         }
         
         .glass-card:hover {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
         }
 
-        .glass-btn {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 9999px;
-            color: white;
-            transition: all 0.3s;
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
         }
 
-        .glass-btn:hover {
-            background: rgba(255, 255, 255, 0.35);
-        }
-
-        .hero-overlay {
-            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%);
+        .category-pill.active {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
         }
     </style>
 </head>
-<body class="antialiased overflow-x-hidden min-h-screen flex">
+<body class="antialiased overflow-x-hidden min-h-screen flex items-center justify-center py-10 px-4 lg:px-20">
 
-    <!-- Floating Left Toolbar (Desktop Only) -->
-    <aside class="hidden xl:flex flex-col gap-6 fixed left-6 top-1/2 transform -translate-y-1/2 glass-panel p-4 rounded-full z-50">
-        <button onclick="toggleSearch()" class="p-3 bg-white/10 rounded-full hover:bg-white/30 transition shadow-lg"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></button>
-        <button onclick="setCategory('home')" class="p-3 bg-white/10 rounded-full hover:bg-white/30 transition shadow-lg"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></button>
-        <button onclick="openSmartLinkModal()" class="p-3 bg-white/10 rounded-full hover:bg-white/30 transition shadow-lg"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></button>
-        <button onclick="openAuthModal('login')" class="p-3 bg-white/10 rounded-full hover:bg-white/30 transition shadow-lg"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></button>
+    <!-- Floating Left Toolbar (Like the image) -->
+    <aside class="hidden xl:flex flex-col gap-5 fixed left-8 top-1/2 transform -translate-y-1/2 glass-window p-3 rounded-[2rem] z-50">
+        <!-- Home / HMDBD Logo Icon -->
+        <button onclick="setCategory('home')" class="p-4 bg-brand rounded-full shadow-lg shadow-brand/40 group relative">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </button>
+        <!-- Heart / VIP -->
+        <button onclick="openAdBlockModal()" class="p-4 bg-white/5 rounded-full hover:bg-white/20 transition"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></button>
+        <!-- SmartLink -->
+        <button onclick="openSmartLinkModal()" class="p-4 bg-white/5 rounded-full hover:bg-white/20 transition"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></button>
+        <!-- Profile / Auth -->
+        <button onclick="openAuthModal('login')" class="p-4 bg-white/5 rounded-full hover:bg-white/20 transition"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></button>
     </aside>
 
-    <!-- Main App Container (The Big Glass Panel) -->
-    <main class="w-full max-w-[1400px] mx-auto my-4 md:my-10 xl:ml-32 glass-panel rounded-[2rem] md:rounded-[3rem] p-4 md:p-8 flex flex-col gap-6">
+    <!-- Main Spatial Window -->
+    <main class="w-full max-w-[1300px] glass-window rounded-[2.5rem] md:rounded-[3rem] p-5 md:p-8 flex flex-col gap-6 xl:ml-16 relative overflow-hidden">
         
-        <!-- Top Navbar -->
-        <header class="flex flex-wrap items-center justify-between gap-4">
+        <!-- Top App Bar -->
+        <header class="flex flex-col md:flex-row items-center justify-between gap-4 w-full">
             
-            <!-- Mobile Menu & Search Box -->
-            <div class="flex items-center gap-3 w-full md:w-auto">
-                <button onclick="toggleMobileMenu()" class="xl:hidden p-2 bg-white/20 rounded-full"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
-                <div class="relative flex-1 md:w-64">
-                    <svg class="w-5 h-5 absolute left-3 top-2.5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input type="text" id="search-input" oninput="handleLiveSearch()" placeholder="Search movies..." class="w-full bg-white/10 border border-white/20 text-white pl-10 pr-4 py-2 rounded-full focus:outline-none focus:bg-white/20 backdrop-blur-md text-sm shadow-inner placeholder-white/60">
+            <!-- Left: Branding & Search -->
+            <div class="flex items-center gap-4 w-full md:w-auto">
+                <span class="text-white font-black tracking-widest text-xl flex items-center gap-2 md:hidden">
+                    HMDBD
+                </span>
+                <div class="relative flex-1 md:w-64 xl:w-72">
+                    <svg class="w-5 h-5 absolute left-4 top-3 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="search-input" oninput="handleLiveSearch()" placeholder="Search Movie..." class="w-full bg-white/10 border border-white/20 text-white pl-11 pr-4 py-2.5 rounded-full focus:outline-none focus:bg-white/20 shadow-inner placeholder-white/60 text-sm font-medium">
                 </div>
             </div>
 
-            <!-- Category Pills -->
-            <nav class="hidden md:flex gap-3 text-sm font-bold items-center overflow-x-auto hide-scroll">
-                <span onclick="setCategory('home')" class="cursor-pointer px-5 py-2 rounded-full bg-white/20 hover:bg-white/40 transition shadow-sm">Movies</span>
-                <span onclick="setCategory('tv')" class="cursor-pointer px-5 py-2 rounded-full glass-btn shadow-sm">TV Series</span>
-                <span onclick="setCategory('movies')" class="cursor-pointer px-5 py-2 rounded-full glass-btn shadow-sm">Animation</span>
-                <span onclick="openSmartLinkModal()" class="cursor-pointer px-5 py-2 rounded-full glass-btn shadow-sm text-yellow-300">🔗 SmartLink</span>
-                <span onclick="openAdBlockModal()" class="cursor-pointer px-5 py-2 rounded-full glass-btn shadow-sm text-red-200">🚫 Ad-Free VIP</span>
+            <!-- Center: Categories (Like the image) -->
+            <nav class="flex gap-2 text-sm font-bold items-center overflow-x-auto hide-scroll w-full md:w-auto pb-2 md:pb-0">
+                <span onclick="setCategory('home')" id="cat-home" class="category-pill active cursor-pointer px-6 py-2.5 rounded-full transition">Movie</span>
+                <span onclick="setCategory('action')" id="cat-action" class="category-pill cursor-pointer px-5 py-2.5 rounded-full hover:bg-white/10 transition">Action</span>
+                <span onclick="setCategory('animation')" id="cat-animation" class="category-pill cursor-pointer px-5 py-2.5 rounded-full hover:bg-white/10 transition">Animation</span>
+                <span onclick="setCategory('tv')" id="cat-tv" class="category-pill cursor-pointer px-5 py-2.5 rounded-full hover:bg-white/10 transition">Series</span>
             </nav>
 
-            <!-- User Auth -->
-            <div id="auth-area" class="hidden md:flex items-center gap-3">
-                <button onclick="openAuthModal('login')" class="text-sm bg-white text-black px-6 py-2 rounded-full font-bold hover:bg-gray-200 transition shadow-lg">Sign In</button>
+            <!-- Right: Logo/Profile -->
+            <div class="hidden md:flex items-center gap-4">
+                <span class="text-white font-black tracking-widest text-xl mr-2">HMDBD</span>
+                <button class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></button>
+                <div id="auth-area" class="flex items-center gap-2 bg-white/10 pr-4 p-1.5 rounded-full cursor-pointer hover:bg-white/20" onclick="openAuthModal('login')">
+                    <div class="w-8 h-8 bg-brand rounded-full flex items-center justify-center text-xs font-bold">U</div>
+                    <span class="text-xs font-bold">Sign In</span>
+                </div>
             </div>
         </header>
 
-        <!-- Dynamic Hero Section (Like Oppenheimer in picture) -->
-        <section id="hero-section" class="relative h-[300px] md:h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl flex items-end">
-            <div class="absolute inset-0 bg-white/10 animate-pulse"></div>
-        </section>
-
-        <!-- Exclusive Offers Box (Glass Style) -->
-        <div class="mt-4">
-            <a href="https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102" target="_blank" class="block bg-gradient-to-r from-indigo-500/80 via-purple-500/80 to-pink-500/80 p-5 rounded-3xl shadow-xl transition-all duration-300 transform hover:scale-[1.01] cursor-pointer border border-white/30 backdrop-blur-lg">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="text-white font-bold text-lg md:text-xl tracking-wide">Exclusive Offers & Deals!</h3>
-                        <p class="text-white/80 text-xs md:text-sm mt-0.5">Click here to discover amazing deals and earn rewards</p>
+        <!-- Main Content Area (2 Columns Desktop) -->
+        <div class="flex flex-col lg:flex-row gap-6 mt-2">
+            
+            <!-- Left Sidebar Widgets (Top 10 & Continue Watching) -->
+            <div class="w-full lg:w-[280px] flex flex-col gap-6 flex-shrink-0">
+                
+                <!-- Top Rated / Top 10 Widget -->
+                <div class="glass-card rounded-3xl p-4 flex flex-col">
+                    <div class="flex justify-between items-center mb-3 px-1">
+                        <span class="text-sm font-bold flex items-center gap-1">🔥 Top 10 Rated</span>
                     </div>
-                    <div class="text-white text-2xl font-bold bg-white/20 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md">
-                        →
+                    <div id="top-widget-grid" class="flex flex-col gap-3">
+                        <!-- Injected via JS -->
                     </div>
                 </div>
-            </a>
-        </div>
 
-        <!-- Native Banner Ad (Inside Glass) -->
-        <div class="flex justify-center my-2 glass-card p-2 rounded-2xl">
-            <script async="async" data-cfasync="false" src="https://pl31096002.profitableratecpmnetwork.com/23d05cdc3740ad681b03b1ec00d34ff0/invoke.js"></script>
-            <div id="container-23d05cdc3740ad681b03b1ec00d34ff0"></div>
-        </div>
-
-        <!-- Movie Grids -->
-        <div class="flex flex-col gap-8 mt-2">
-            <div>
-                <div class="flex justify-between items-center mb-4 px-2">
-                    <h2 id="section-main-title" class="text-xl font-bold text-white tracking-wide">You might like</h2>
-                    <button class="glass-btn px-4 py-1 text-xs font-bold">See all</button>
+                <!-- Ad Banner Widget -->
+                <div class="glass-card rounded-3xl p-2 flex justify-center overflow-hidden h-[300px]">
+                    <script async="async" data-cfasync="false" src="https://pl31096002.profitableratecpmnetwork.com/23d05cdc3740ad681b03b1ec00d34ff0/invoke.js"></script>
+                    <div id="container-23d05cdc3740ad681b03b1ec00d34ff0"></div>
                 </div>
-                <div id="trending-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6"></div>
             </div>
 
-            <div id="originals-section-wrapper">
-                <h2 class="text-xl font-bold text-white tracking-wide mb-4 px-2">Trending Now</h2>
-                <div id="originals-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6"></div>
-            </div>
-        </div>
+            <!-- Right Main Area (Hero + Grid) -->
+            <div class="flex-1 flex flex-col gap-6 min-w-0">
+                
+                <!-- Dynamic Hero Banner -->
+                <section id="hero-section" class="relative h-[300px] md:h-[380px] w-full rounded-3xl overflow-hidden shadow-2xl flex items-end">
+                    <div class="absolute inset-0 bg-white/10 animate-pulse"></div>
+                </section>
 
-        <!-- Auto Load Loader -->
-        <div id="loading-indicator" class="text-center mt-4 hidden pb-4">
-            <span class="px-4 py-2 bg-white/20 backdrop-blur-md rounded-full text-sm font-bold border border-white/20">Loading more titles...</span>
+                <!-- You might like Section -->
+                <div id="main-section-wrapper" class="flex flex-col">
+                    <div class="flex justify-between items-center mb-4 px-2">
+                        <h2 id="section-main-title" class="text-lg md:text-xl font-bold text-white tracking-wide">You might like</h2>
+                        <button class="bg-white/10 hover:bg-white/20 px-4 py-1.5 rounded-full text-xs font-bold transition">See all</button>
+                    </div>
+                    <div id="main-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <!-- Cards Injected via JS -->
+                    </div>
+                    
+                    <!-- Auto Load Loader -->
+                    <div id="loading-indicator" class="text-center mt-6 hidden pb-4">
+                        <span class="px-5 py-2 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold border border-white/20">Loading more titles...</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </main>
 
-    <!-- Mobile Slide-out Drawer Menu -->
-    <div id="mobile-menu-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-black/60 z-[110] hidden backdrop-blur-sm opacity-0 transition-opacity"></div>
-    <div id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-[75%] max-w-xs glass-panel z-[120] transform -translate-x-full transition-transform flex flex-col p-6 space-y-6">
-        <div class="flex items-center justify-between border-b border-white/20 pb-4">
-            <span class="font-black text-xl tracking-wider text-white">HMDBD Menu</span>
-            <button onclick="toggleMobileMenu()" class="text-white hover:text-gray-300 text-xl">✕</button>
-        </div>
-        <div class="flex flex-col space-y-4 text-base font-bold">
-            <span onclick="setCategory('home'); toggleMobileMenu();" class="cursor-pointer hover:text-white/70 transition py-1">🏠 Browse</span>
-            <span onclick="setCategory('tv'); toggleMobileMenu();" class="cursor-pointer hover:text-white/70 transition py-1">📺 TV Shows</span>
-            <span onclick="setCategory('movies'); toggleMobileMenu();" class="cursor-pointer hover:text-white/70 transition py-1">🎬 Movies</span>
-            <span onclick="openSmartLinkModal(); toggleMobileMenu();" class="cursor-pointer text-yellow-300 py-1">🔗 SmartLink Hub</span>
-            <span onclick="openAdBlockModal(); toggleMobileMenu();" class="cursor-pointer text-red-300 py-1">🚫 Ad-Free VIP</span>
-            <div id="mobile-auth-area" class="pt-4 border-t border-white/20">
-                <button onclick="openAuthModal('login'); toggleMobileMenu();" class="w-full bg-white text-black py-2 rounded-full">Sign In</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modals (Re-styled for Glassmorphism) -->
+    <!-- Modals -->
     <!-- SmartLink Modal -->
-    <div id="smartlink-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xl z-[130] hidden flex items-center justify-center p-4">
-        <div class="glass-panel p-8 rounded-[2rem] w-full max-w-md relative text-center">
-            <button onclick="closeSmartLinkModal()" class="absolute top-4 right-5 text-white/70 hover:text-white text-lg">✕</button>
-            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto text-2xl font-bold shadow-inner mb-4">🚀</div>
-            <h2 class="text-2xl font-black text-white mb-2">SmartLink Access Hub</h2>
-            <p class="text-white/80 text-sm mb-6">Unlock unlimited fast streaming servers and watch completely ad-free!</p>
+    <div id="smartlink-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xl z-[130] hidden flex items-center justify-center p-4">
+        <div class="glass-window p-8 rounded-[2.5rem] w-full max-w-md relative text-center border border-white/20">
+            <button onclick="closeSmartLinkModal()" class="absolute top-5 right-6 text-white/50 hover:text-white text-xl">✕</button>
+            <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto text-2xl mb-4 border border-white/20">🚀</div>
+            <h2 class="text-2xl font-black text-white mb-2">SmartLink Hub</h2>
+            <p class="text-white/70 text-sm mb-6">Unlock fast streaming servers ad-free!</p>
             <div class="space-y-3">
-                <a href="https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102" target="_blank" class="block w-full bg-white text-black py-3 rounded-full font-bold shadow-lg hover:bg-gray-200 transition">🔗 Access SmartLink 1</a>
-                <a href="https://www.profitableratecpmnetwork.com/b18x093hnt?key=afd1b74b7627c7962ffef92308d9e308" target="_blank" class="block w-full glass-btn py-3 font-bold transition">🔗 Access SmartLink 2</a>
+                <a href="https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102" target="_blank" class="block w-full bg-brand text-white py-3.5 rounded-full font-bold shadow-lg hover:bg-purple-500 transition">🔗 Access Server 1</a>
+                <a href="https://www.profitableratecpmnetwork.com/b18x093hnt?key=afd1b74b7627c7962ffef92308d9e308" target="_blank" class="block w-full bg-white/10 border border-white/20 py-3.5 rounded-full font-bold hover:bg-white/20 transition">🔗 Access Server 2</a>
             </div>
         </div>
     </div>
 
     <!-- VIP Modal -->
-    <div id="adblock-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xl z-[130] hidden flex items-center justify-center p-4">
-        <div class="glass-panel p-8 rounded-[2rem] w-full max-w-md relative text-center">
-            <button onclick="closeAdBlockModal()" class="absolute top-4 right-5 text-white/70 hover:text-white text-lg">✕</button>
+    <div id="adblock-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xl z-[130] hidden flex items-center justify-center p-4">
+        <div class="glass-window p-8 rounded-[2.5rem] w-full max-w-md relative text-center border border-white/20">
+            <button onclick="closeAdBlockModal()" class="absolute top-5 right-6 text-white/50 hover:text-white text-xl">✕</button>
             <div class="w-16 h-16 bg-gradient-to-tr from-yellow-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-black shadow-lg">VIP</div>
-            <h2 class="text-2xl font-black text-white mb-2">Ad-Free Premium</h2>
-            <p class="text-white/80 text-sm mb-6">Remove all ads and enjoy direct lightning-fast streaming without interruptions!</p>
-            <a href="https://wa.me/01868461577?text=Hello,%20I%20want%20to%20buy%20HMDBD%20Ad-Free%20Premium%20Subscription." target="_blank" class="block w-full bg-[#25D366] text-white py-3 rounded-full font-bold shadow-lg hover:opacity-90 transition">💬 Buy VIP via WhatsApp</a>
+            <h2 class="text-2xl font-black text-white mb-2">HMDBD Premium</h2>
+            <p class="text-white/70 text-sm mb-6">Remove all ads and enjoy direct streaming!</p>
+            <a href="https://wa.me/01868461577?text=Hello,%20I%20want%20to%20buy%20HMDBD%20Ad-Free%20Premium." target="_blank" class="block w-full bg-[#25D366] text-white py-3.5 rounded-full font-bold shadow-lg hover:opacity-90 transition">💬 Buy via WhatsApp</a>
         </div>
     </div>
 
     <!-- Auth Modal -->
-    <div id="auth-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xl z-[130] hidden flex items-center justify-center p-4">
-        <div class="glass-panel p-8 rounded-[2rem] w-full max-w-md relative">
-            <button onclick="closeAuthModal()" class="absolute top-4 right-5 text-white/70 hover:text-white text-lg">✕</button>
+    <div id="auth-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xl z-[130] hidden flex items-center justify-center p-4">
+        <div class="glass-window p-8 rounded-[2.5rem] w-full max-w-md relative border border-white/20">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-6 text-white/50 hover:text-white text-xl">✕</button>
             <h2 id="modal-title" class="text-2xl font-black text-white mb-6 text-center">Sign In</h2>
             <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-                <div>
-                    <input type="email" id="auth-email" required placeholder="Email Address" class="w-full bg-white/10 border border-white/20 p-3 rounded-xl text-white placeholder-white/60 focus:outline-none focus:bg-white/20 backdrop-blur-md">
-                </div>
-                <div>
-                    <input type="password" id="auth-password" required placeholder="Password" class="w-full bg-white/10 border border-white/20 p-3 rounded-xl text-white placeholder-white/60 focus:outline-none focus:bg-white/20 backdrop-blur-md">
-                </div>
-                <button type="submit" id="auth-btn" class="w-full bg-white text-black py-3 rounded-xl font-bold hover:bg-gray-200 transition shadow-lg mt-2">Sign In</button>
+                <input type="email" id="auth-email" required placeholder="Email Address" class="w-full bg-white/5 border border-white/10 p-3.5 rounded-2xl text-white placeholder-white/50 focus:outline-none focus:bg-white/10 text-sm">
+                <input type="password" id="auth-password" required placeholder="Password" class="w-full bg-white/5 border border-white/10 p-3.5 rounded-2xl text-white placeholder-white/50 focus:outline-none focus:bg-white/10 text-sm">
+                <button type="submit" id="auth-btn" class="w-full bg-white text-black py-3.5 rounded-2xl font-bold hover:bg-gray-200 transition mt-2">Continue</button>
             </form>
-            <p id="auth-switch-text" class="text-sm text-white/70 text-center mt-6">
-                New here? <span onclick="switchAuthMode()" class="text-white cursor-pointer font-bold underline">Create an account</span>
+            <p id="auth-switch-text" class="text-xs text-white/50 text-center mt-6">
+                New here? <span onclick="switchAuthMode()" class="text-white cursor-pointer font-bold underline">Create Account</span>
             </p>
         </div>
     </div>
@@ -250,94 +237,80 @@
             projectId: "habib-yt",
             storageBucket: "habib-yt.firebasestorage.app",
             messagingSenderId: "656628491244",
-            appId: "1:656628491244:web:e01ccd42bd8a2b1b4c96c9",
-            measurementId: "G-GNY1T88D34"
+            appId: "1:656628491244:web:e01ccd42bd8a2b1b4c96c9"
         };
-
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
 
         let isSignUp = false;
-
         window.openAuthModal = function(mode) {
             isSignUp = (mode === 'signup');
             document.getElementById('modal-title').innerText = isSignUp ? 'Create Account' : 'Sign In';
             document.getElementById('auth-btn').innerText = isSignUp ? 'Sign Up' : 'Sign In';
             document.getElementById('auth-switch-text').innerHTML = isSignUp ? 
                 `Already have an account? <span onclick="openAuthModal('login')" class="text-white cursor-pointer font-bold underline">Sign in</span>` :
-                `New here? <span onclick="openAuthModal('signup')" class="text-white cursor-pointer font-bold underline">Create an account</span>`;
+                `New here? <span onclick="openAuthModal('signup')" class="text-white cursor-pointer font-bold underline">Create Account</span>`;
             document.getElementById('auth-modal').classList.remove('hidden');
         }
-
         window.closeAuthModal = function() { document.getElementById('auth-modal').classList.add('hidden'); }
         window.openAdBlockModal = function() { document.getElementById('adblock-modal').classList.remove('hidden'); }
         window.closeAdBlockModal = function() { document.getElementById('adblock-modal').classList.add('hidden'); }
         window.openSmartLinkModal = function() { document.getElementById('smartlink-modal').classList.remove('hidden'); }
         window.closeSmartLinkModal = function() { document.getElementById('smartlink-modal').classList.add('hidden'); }
 
-        window.toggleMobileMenu = function() {
-            const menu = document.getElementById('mobile-menu');
-            const overlay = document.getElementById('mobile-menu-overlay');
-            if (menu.classList.contains('-translate-x-full')) {
-                menu.classList.remove('-translate-x-full');
-                overlay.classList.remove('hidden');
-                setTimeout(() => overlay.style.opacity = '1', 10);
-            } else {
-                menu.classList.add('-translate-x-full');
-                overlay.style.opacity = '0';
-                setTimeout(() => overlay.classList.add('hidden'), 300);
-            }
-        }
-
         window.handleAuthSubmit = async function(e) {
             e.preventDefault();
             const email = document.getElementById('auth-email').value;
             const password = document.getElementById('auth-password').value;
-
             try {
                 if (isSignUp) {
                     await createUserWithEmailAndPassword(auth, email, password);
-                    alert('Account created successfully!');
+                    alert('Success!');
                 } else {
                     await signInWithEmailAndPassword(auth, email, password);
                 }
                 closeAuthModal();
-            } catch (error) {
-                alert(error.message);
-            }
+            } catch (error) { alert(error.message); }
         }
 
         window.handleLogout = async function() { await signOut(auth); }
 
         onAuthStateChanged(auth, (user) => {
             const authArea = document.getElementById('auth-area');
-            const mobAuthArea = document.getElementById('mobile-auth-area');
             if (user) {
-                const username = user.email.split('@')[0];
-                const content = `
-                    <div class="flex items-center gap-3">
-                        <span class="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">${username}</span>
-                        <button onclick="handleLogout()" class="text-sm glass-btn px-4 py-1.5 font-bold">Logout</button>
-                    </div>`;
-                authArea.innerHTML = content;
-                mobAuthArea.innerHTML = `<button onclick="handleLogout(); toggleMobileMenu();" class="w-full glass-btn py-2 font-bold">Logout (${username})</button>`;
+                const username = user.email.split('@')[0].substring(0,2).toUpperCase();
+                authArea.innerHTML = `
+                    <div class="w-8 h-8 bg-brand rounded-full flex items-center justify-center text-xs font-bold text-white shadow-lg" title="Logout" onclick="handleLogout()">${username}</div>
+                `;
             } else {
-                authArea.innerHTML = `<button onclick="openAuthModal('login')" class="text-sm bg-white text-black px-6 py-2 rounded-full font-bold hover:bg-gray-200 transition shadow-lg">Sign In</button>`;
-                mobAuthArea.innerHTML = `<button onclick="openAuthModal('login'); toggleMobileMenu();" class="w-full bg-white text-black py-2 rounded-full font-bold">Sign In</button>`;
+                authArea.innerHTML = `
+                    <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-xs font-bold" onclick="openAuthModal('login')">U</div>
+                    <span class="text-xs font-bold hidden xl:block" onclick="openAuthModal('login')">Sign In</span>
+                `;
             }
         });
     </script>
 
-    <!-- TMDB & App Logic -->
+    <!-- TMDB App Logic -->
     <script>
         const API_KEY = '93a5c52b939ffbcb3cd561c8a1f8b880';
         const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/original';
         const POSTER_BASE_URL = 'https://image.tmdb.org/t/p/w500';
+        const THUMB_BASE_URL = 'https://image.tmdb.org/t/p/w154';
 
         let currentPage = 1;
         let isFetching = false;
         let currentEndpointType = 'home'; 
         let currentSearchQuery = '';
+
+        function updateCategoryPills(activeId) {
+            document.querySelectorAll('.category-pill').forEach(pill => {
+                pill.classList.remove('active');
+                pill.style.background = 'transparent';
+            });
+            document.getElementById(activeId).classList.add('active');
+            document.getElementById(activeId).style.background = 'rgba(255, 255, 255, 0.25)';
+        }
 
         function setCategory(type) {
             currentEndpointType = type;
@@ -346,17 +319,19 @@
             
             if (type === 'tv') {
                 document.getElementById('section-main-title').innerText = 'Popular TV Series';
-                document.getElementById('originals-section-wrapper').style.display = 'none';
-            } else if (type === 'movies') {
-                document.getElementById('section-main-title').innerText = 'Top Animation & Movies';
-                document.getElementById('originals-section-wrapper').style.display = 'block';
+                updateCategoryPills('cat-tv');
+            } else if (type === 'animation') {
+                document.getElementById('section-main-title').innerText = 'Top Animation';
+                updateCategoryPills('cat-animation');
+            } else if (type === 'action') {
+                document.getElementById('section-main-title').innerText = 'Action Movies';
+                updateCategoryPills('cat-action');
             } else {
                 document.getElementById('section-main-title').innerText = 'You might like';
-                document.getElementById('originals-section-wrapper').style.display = 'block';
+                updateCategoryPills('cat-home');
             }
 
-            document.getElementById('trending-grid').innerHTML = '';
-            document.getElementById('originals-grid').innerHTML = '';
+            document.getElementById('main-grid').innerHTML = '';
             fetchContent(1);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -375,20 +350,12 @@
             }
         }
 
-        function toggleSearch() {
-            document.getElementById('search-input').focus();
-        }
-
         function getApiUrl(page) {
-            if (currentEndpointType === 'search') {
-                return `https://api.themoviedb.org/3/search/multi?api_key=${API_KEY}&query=${encodeURIComponent(currentSearchQuery)}&page=${page}`;
-            } else if (currentEndpointType === 'tv') {
-                return `https://api.themoviedb.org/3/tv/popular?api_key=${API_KEY}&language=en-US&page=${page}`;
-            } else if (currentEndpointType === 'movies') {
-                return `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&with_genres=16&page=${page}`;
-            } else {
-                return `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=en-US&page=${page}`;
-            }
+            if (currentEndpointType === 'search') return `https://api.themoviedb.org/3/search/multi?api_key=${API_KEY}&query=${encodeURIComponent(currentSearchQuery)}&page=${page}`;
+            if (currentEndpointType === 'tv') return `https://api.themoviedb.org/3/tv/popular?api_key=${API_KEY}&language=en-US&page=${page}`;
+            if (currentEndpointType === 'animation') return `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&with_genres=16&page=${page}`;
+            if (currentEndpointType === 'action') return `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&with_genres=28&page=${page}`;
+            return `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=en-US&page=${page}`;
         }
 
         async function fetchContent(page = 1) {
@@ -406,16 +373,13 @@
 
                 if (page === 1 && results.length > 0) {
                     setupHero(results[0]);
-                    renderGrid('trending-grid', results.slice(1, 6));
-                    if (currentEndpointType === 'home' || currentEndpointType === 'movies') {
-                        renderGrid('originals-grid', results.slice(6, 11));
-                    }
+                    renderWidgetGrid(results.slice(1, 4)); // Top 3 for side widget
+                    renderMainGrid(results.slice(4)); // Rest for main grid
                 } else if (results.length > 0) {
-                    renderGridAppend('trending-grid', results);
+                    renderMainGridAppend(results);
                 }
-            } catch (err) {
-                console.error(err);
-            } finally {
+            } catch (err) { console.error(err); } 
+            finally {
                 isFetching = false;
                 document.getElementById('loading-indicator').classList.add('hidden');
             }
@@ -426,28 +390,27 @@
             const bg = item.backdrop_path ? `${IMAGE_BASE_URL}${item.backdrop_path}` : '';
             const title = item.title || item.name || 'Untitled';
             const mediaType = item.media_type || (currentEndpointType === 'tv' ? 'tv' : 'movie');
+            const year = (item.release_date || item.first_air_date || '').split('-')[0];
 
             hero.innerHTML = `
                 <div class="absolute inset-0"><img src="${bg}" class="w-full h-full object-cover"></div>
-                <div class="absolute inset-0 hero-overlay"></div>
+                <div class="absolute inset-0 hero-gradient"></div>
                 
-                <div class="absolute top-6 left-6">
-                    <span class="bg-yellow-500/80 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">🔥 Trending</span>
+                <div class="absolute top-5 left-5">
+                    <span class="bg-white/20 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1 border border-white/20">
+                        🔥 Trending Now
+                    </span>
                 </div>
 
-                <div class="relative z-10 p-8 w-full max-w-3xl space-y-4">
-                    <div class="flex gap-2 mb-2">
-                        <span class="glass-btn px-3 py-1 text-xs font-bold">Action</span>
-                        <span class="glass-btn px-3 py-1 text-xs font-bold">Thriller</span>
-                    </div>
-                    <h1 class="text-4xl md:text-6xl font-black text-white leading-tight drop-shadow-lg">${title}</h1>
-                    <p class="text-white/80 text-sm md:text-base line-clamp-3 md:line-clamp-4 font-medium drop-shadow-md max-w-xl">${item.overview || ''}</p>
+                <div class="relative z-10 p-6 md:p-8 w-full max-w-2xl space-y-3">
+                    <h1 class="text-3xl md:text-5xl font-black text-white leading-tight drop-shadow-lg">${title}</h1>
+                    <p class="text-white/70 text-xs md:text-sm line-clamp-2 md:line-clamp-3 font-medium max-w-lg mb-2">${item.overview || ''}</p>
                     
-                    <div class="flex gap-4 pt-4">
-                        <button onclick="handleMovieClick('${item.id}', '${mediaType}')" class="bg-white text-black px-6 md:px-8 py-3 rounded-full font-bold text-sm md:text-base flex items-center gap-2 hover:bg-gray-200 transition shadow-xl">
-                            <span class="text-lg">▶</span> Watch Now
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="handleMovieClick('${item.id}', '${mediaType}')" class="bg-white text-black px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 hover:bg-gray-200 transition shadow-lg">
+                            ▶ Watch
                         </button>
-                        <button onclick="openSmartLinkModal()" class="glass-btn px-6 md:px-8 py-3 rounded-full font-bold text-sm md:text-base flex items-center gap-2">
+                        <button onclick="openSmartLinkModal()" class="bg-white/10 backdrop-blur border border-white/30 text-white px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 hover:bg-white/20 transition">
                             ↓ Download
                         </button>
                     </div>
@@ -455,14 +418,36 @@
             `;
         }
 
-        function renderGrid(containerId, items) {
-            const grid = document.getElementById(containerId);
+        function renderWidgetGrid(items) {
+            const grid = document.getElementById('top-widget-grid');
+            grid.innerHTML = '';
+            items.forEach((item, index) => {
+                const poster = item.poster_path ? `${THUMB_BASE_URL}${item.poster_path}` : '';
+                const title = item.title || item.name || '';
+                const mediaType = item.media_type || (currentEndpointType === 'tv' ? 'tv' : 'movie');
+                
+                grid.innerHTML += `
+                    <div onclick="handleMovieClick('${item.id}', '${mediaType}')" class="flex gap-3 items-center cursor-pointer p-2 rounded-2xl hover:bg-white/10 transition border border-transparent hover:border-white/10">
+                        <img src="${poster}" class="w-14 h-20 object-cover rounded-xl shadow-md">
+                        <div class="flex-1">
+                            <h3 class="text-white font-bold text-sm line-clamp-1">${title}</h3>
+                            <p class="text-white/50 text-xs mt-1">#${index + 1} Trending</p>
+                            <p class="text-[#f5c518] text-[10px] font-bold mt-1">⭐ ${item.vote_average ? item.vote_average.toFixed(1) : '0.0'}</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center mr-2">▶</div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderMainGrid(items) {
+            const grid = document.getElementById('main-grid');
             grid.innerHTML = '';
             items.forEach(item => { renderCard(grid, item); });
         }
 
-        function renderGridAppend(containerId, items) {
-            const grid = document.getElementById(containerId);
+        function renderMainGridAppend(items) {
+            const grid = document.getElementById('main-grid');
             items.forEach(item => { renderCard(grid, item); });
         }
 
@@ -472,13 +457,16 @@
             const mediaType = item.media_type || (currentEndpointType === 'tv' ? 'tv' : 'movie');
             
             grid.innerHTML += `
-                <div onclick="handleMovieClick('${item.id}', '${mediaType}')" class="glass-card rounded-[1.5rem] overflow-hidden cursor-pointer relative group aspect-[2/3] shadow-lg">
+                <div onclick="handleMovieClick('${item.id}', '${mediaType}')" class="glass-card rounded-3xl overflow-hidden cursor-pointer relative group aspect-[2/3] shadow-lg">
                     <img src="${poster}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition"></div>
-                    <div class="absolute bottom-0 left-0 w-full p-4 flex justify-between items-end">
-                        <h3 class="font-bold text-white text-sm md:text-base leading-tight drop-shadow-md truncate pr-2">${title}</h3>
-                        <div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white shadow-inner flex-shrink-0 group-hover:bg-white group-hover:text-black transition">
-                            ▶
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-4">
+                        <h3 class="font-bold text-white text-sm leading-tight drop-shadow-md line-clamp-1 mb-2">${title}</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-white/60 text-[10px] font-bold">HMDBD</span>
+                            <div class="w-7 h-7 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white shadow-inner group-hover:bg-brand group-hover:border-transparent border border-white/30 transition text-xs">
+                                ▶
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -489,33 +477,25 @@
         function handleLiveSearch() {
             clearTimeout(searchTimeout);
             const query = document.getElementById('search-input').value.trim();
-            
-            if(!query) {
-                setCategory('home');
-                return;
-            }
+            if(!query) { setCategory('home'); return; }
 
             searchTimeout = setTimeout(() => {
                 currentEndpointType = 'search';
                 currentSearchQuery = query;
                 currentPage = 1;
-                document.getElementById('section-main-title').innerText = `Search Results: "${query}"`;
-                document.getElementById('originals-section-wrapper').style.display = 'none';
-                document.getElementById('trending-grid').innerHTML = '';
-                document.getElementById('originals-grid').innerHTML = '';
+                document.getElementById('section-main-title').innerText = `Search: "${query}"`;
+                document.getElementById('main-grid').innerHTML = '';
                 fetchContent(1);
             }, 400);
         }
 
         window.addEventListener('scroll', () => {
             if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 600) {
-                if (!isFetching) {
-                    currentPage++;
-                    fetchContent(currentPage);
-                }
+                if (!isFetching) { currentPage++; fetchContent(currentPage); }
             }
         });
 
+        // Init
         fetchContent(1);
     </script>
 </body>
