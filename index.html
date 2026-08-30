@@ -98,7 +98,7 @@
         <input type="text" id="search-input" oninput="handleLiveSearch()" placeholder="Search movies, TV shows..." class="w-full bg-[#07070a]/80 text-white px-4 py-2.5 rounded-xl focus:outline-none focus:border-primary border border-white/10 text-sm">
     </div>
 
-    <!-- SmartLink Action Modal (Beautiful Box for Users) -->
+    <!-- SmartLink Action Modal -->
     <div id="smartlink-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[120] hidden flex items-center justify-center p-4">
         <div class="glass-panel p-8 rounded-3xl w-full max-w-md relative text-center border border-primary/30 shadow-2xl shadow-primary/20 space-y-4">
             <button onclick="closeSmartLinkModal()" class="absolute top-4 right-4 text-textMuted hover:text-white">✕</button>
@@ -162,6 +162,21 @@
         <section id="hero-section" class="relative h-[70vh] md:h-[80vh] w-full overflow-hidden flex items-end">
             <div class="absolute inset-0 bg-surface animate-pulse"></div>
         </section>
+
+        <!-- Exclusive Offers & Deals! Banner Box (Added as requested) -->
+        <div class="px-6 md:px-12 my-6">
+            <a href="https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102" target="_blank" class="block bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 hover:from-indigo-500 hover:to-purple-500 p-5 rounded-2xl shadow-xl transition-all duration-300 transform hover:scale-[1.01] cursor-pointer border border-white/10">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-white font-bold text-lg md:text-xl tracking-wide">Exclusive Offers & Deals!</h3>
+                        <p class="text-indigo-200 text-xs md:text-sm mt-0.5">Click here to discover amazing deals and earn rewards</p>
+                    </div>
+                    <div class="text-white text-2xl font-bold bg-white/10 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                        →
+                    </div>
+                </div>
+            </a>
+        </div>
 
         <!-- Native Banner Ad -->
         <div class="flex justify-center my-6">
@@ -500,7 +515,6 @@
             }, 400);
         }
 
-        // Infinite Scroll Auto-load
         window.addEventListener('scroll', () => {
             if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 600) {
                 if (!isFetching) {
@@ -510,7 +524,6 @@
             }
         });
 
-        // Initialize App on Load
         fetchContent(1);
     </script>
 </body>
