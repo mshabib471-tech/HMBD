@@ -66,16 +66,26 @@
         }
 
         .hero-gradient { background: linear-gradient(to top, #07070a 0%, rgba(7,7,10,0.6) 50%, rgba(7,7,10,0) 100%); }
+
+        /* Mobile Drawer Transition */
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
     </style>
 </head>
 <body class="bg-background text-textMain antialiased overflow-x-hidden">
 
     <!-- Top Navigation Bar -->
-    <header class="fixed w-full top-0 z-50 glass-panel h-16 flex items-center justify-between px-6 md:px-12">
-        <div class="flex items-center gap-8">
-            <a href="#" onclick="setCategory('home')" class="text-primary font-black text-2xl tracking-wider cursor-pointer flex items-center gap-2">
-                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> HMDBD
+    <header class="fixed w-full top-0 z-50 glass-panel h-16 flex items-center justify-between px-4 md:px-12">
+        <div class="flex items-center gap-3 md:gap-8">
+            <!-- Mobile Hamburger Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-white p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+
+            <a href="#" onclick="setCategory('home')" class="text-primary font-black text-xl md:text-2xl tracking-wider cursor-pointer flex items-center gap-2">
+                <svg class="w-6 h-6 md:w-7 md:h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> HMDBD
             </a>
+
+            <!-- Desktop Nav Links -->
             <nav class="hidden md:flex gap-6 text-sm text-textMuted font-medium items-center">
                 <span onclick="setCategory('home')" class="cursor-pointer hover:text-white transition">Browse</span>
                 <span onclick="setCategory('tv')" class="cursor-pointer hover:text-white transition">TV Shows</span>
@@ -85,13 +95,29 @@
             </nav>
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3">
             <button onclick="toggleSearch()" class="text-textMuted hover:text-white"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></button>
             <div id="auth-area" class="flex items-center gap-3">
-                <button onclick="openAuthModal('login')" class="text-xs glass-panel px-4 py-2 rounded-full font-bold hover:bg-white/10 transition">Sign In</button>
+                <button onclick="openAuthModal('login')" class="text-xs glass-panel px-3.5 py-1.5 md:px-4 md:py-2 rounded-full font-bold hover:bg-white/10 transition">Sign In</button>
             </div>
         </div>
     </header>
+
+    <!-- Mobile Slide-out Drawer Menu -->
+    <div id="mobile-menu-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-black/80 z-[110] hidden backdrop-blur-sm opacity-0 transition-opacity"></div>
+    <div id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-[75%] max-w-xs glass-panel z-[120] transform -translate-x-full transition-transform flex flex-col p-6 space-y-6 border-r border-white/10">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <span class="text-primary font-black text-xl tracking-wider">HMDBD Menu</span>
+            <button onclick="toggleMobileMenu()" class="text-textMuted hover:text-white text-xl">✕</button>
+        </div>
+        <div class="flex flex-col space-y-4 text-base font-semibold">
+            <span onclick="setCategory('home'); toggleMobileMenu();" class="cursor-pointer hover:text-primary transition py-1">🏠 Browse</span>
+            <span onclick="setCategory('tv'); toggleMobileMenu();" class="cursor-pointer hover:text-primary transition py-1">📺 TV Shows</span>
+            <span onclick="setCategory('movies'); toggleMobileMenu();" class="cursor-pointer hover:text-primary transition py-1">🎬 Movies</span>
+            <span onclick="openSmartLinkModal(); toggleMobileMenu();" class="cursor-pointer text-primary font-bold py-1">🔗 SmartLink Hub</span>
+            <span onclick="openAdBlockModal(); toggleMobileMenu();" class="cursor-pointer text-primary font-bold py-1">🚫 Ad-Free VIP</span>
+        </div>
+    </div>
 
     <!-- Hidden Search Bar -->
     <div id="search-bar" class="fixed top-16 w-full glass-panel z-40 hidden p-4 border-b border-white/10">
@@ -99,7 +125,7 @@
     </div>
 
     <!-- SmartLink Action Modal -->
-    <div id="smartlink-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[120] hidden flex items-center justify-center p-4">
+    <div id="smartlink-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[130] hidden flex items-center justify-center p-4">
         <div class="glass-panel p-8 rounded-3xl w-full max-w-md relative text-center border border-primary/30 shadow-2xl shadow-primary/20 space-y-4">
             <button onclick="closeSmartLinkModal()" class="absolute top-4 right-4 text-textMuted hover:text-white">✕</button>
             <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto text-primary text-2xl font-bold">🚀</div>
@@ -119,7 +145,7 @@
     </div>
 
     <!-- Ad-Block / VIP Premium Modal -->
-    <div id="adblock-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[110] hidden flex items-center justify-center p-4">
+    <div id="adblock-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[130] hidden flex items-center justify-center p-4">
         <div class="glass-panel p-8 rounded-3xl w-full max-w-md relative text-center border border-primary/30 shadow-2xl shadow-primary/20">
             <button onclick="closeAdBlockModal()" class="absolute top-4 right-4 text-textMuted hover:text-white">✕</button>
             <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl font-bold">VIP</div>
@@ -134,7 +160,7 @@
     </div>
 
     <!-- Firebase Auth Modal -->
-    <div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[100] hidden flex items-center justify-center p-4">
+    <div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[130] hidden flex items-center justify-center p-4">
         <div class="glass-panel p-6 rounded-3xl w-full max-w-md relative border border-white/10">
             <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-textMuted hover:text-white">✕</button>
             <h2 id="modal-title" class="text-xl font-bold mb-4">Sign In to HMDBD</h2>
@@ -163,7 +189,7 @@
             <div class="absolute inset-0 bg-surface animate-pulse"></div>
         </section>
 
-        <!-- Exclusive Offers & Deals! Banner Box (Added as requested) -->
+        <!-- Exclusive Offers & Deals! Banner Box -->
         <div class="px-6 md:px-12 my-6">
             <a href="https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102" target="_blank" class="block bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 hover:from-indigo-500 hover:to-purple-500 p-5 rounded-2xl shadow-xl transition-all duration-300 transform hover:scale-[1.01] cursor-pointer border border-white/10">
                 <div class="flex items-center justify-between">
@@ -279,6 +305,20 @@
             document.getElementById('smartlink-modal').classList.add('hidden');
         }
 
+        window.toggleMobileMenu = function() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            if (menu.classList.contains('-translate-x-full')) {
+                menu.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.style.opacity = '1', 10);
+            } else {
+                menu.classList.add('-translate-x-full');
+                overlay.style.opacity = '0';
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
         window.handleAuthSubmit = async function(e) {
             e.preventDefault();
             const email = document.getElementById('auth-email').value;
@@ -312,7 +352,7 @@
                     </div>
                 `;
             } else {
-                authArea.innerHTML = `<button onclick="openAuthModal('login')" class="text-xs glass-panel px-4 py-2 rounded-full font-bold hover:bg-white/10 transition">Sign In</button>`;
+                authArea.innerHTML = `<button onclick="openAuthModal('login')" class="text-xs glass-panel px-3.5 py-1.5 md:px-4 md:py-2 rounded-full font-bold hover:bg-white/10 transition">Sign In</button>`;
             }
         });
     </script>
