@@ -3,8 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HMBD - Premium Movie Discovery</title>
     
+    <!-- SEO Meta Tags for Google Ranking ("HMDBD") -->
+    <title>HMDBD - Free Movies, TV Shows & Streaming Platform</title>
+    <meta name="description" content="Welcome to HMDBD. Watch and discover the latest trending movies, Hollywood hits, TV shows, and entertainment online for free.">
+    <meta name="keywords" content="HMDBD, hmdbd movies, free movie streaming, watch tv shows online, latest hollywood movies, hd movies">
+    <meta name="author" content="HMDBD">
+    <link rel="canonical" href="https://hmdbd.vercel.app/">
+
+    <!-- Open Graph / Social Media Meta -->
+    <meta property="og:title" content="HMDBD - Free Movies & TV Shows">
+    <meta property="og:description" content="Discover and stream popular movies and TV shows instantly on HMDBD.">
+    <meta property="og:type" content="website">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -60,12 +71,13 @@
     <header class="fixed w-full top-0 z-50 glass-panel h-16 flex items-center justify-between px-6 md:px-12">
         <div class="flex items-center gap-8">
             <a href="#" onclick="setCategory('home')" class="text-primary font-black text-2xl tracking-wider cursor-pointer flex items-center gap-2">
-                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> HMBD
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> HMDBD
             </a>
             <nav class="hidden md:flex gap-6 text-sm text-textMuted font-medium">
                 <span onclick="setCategory('home')" class="cursor-pointer hover:text-white transition">Browse</span>
                 <span onclick="setCategory('tv')" class="cursor-pointer hover:text-white transition">TV Shows</span>
                 <span onclick="setCategory('movies')" class="cursor-pointer hover:text-white transition">Movies</span>
+                <a href="https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102" target="_blank" class="cursor-pointer text-primary font-bold hover:underline">SmartLink 1</a>
                 <span onclick="openAdBlockModal()" class="cursor-pointer text-primary font-bold hover:underline">🚫 Ad-Free VIP</span>
             </nav>
         </div>
@@ -88,12 +100,13 @@
         <div class="glass-panel p-8 rounded-3xl w-full max-w-md relative text-center border border-primary/30 shadow-2xl shadow-primary/20">
             <button onclick="closeAdBlockModal()" class="absolute top-4 right-4 text-textMuted hover:text-white">✕</button>
             <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl font-bold">VIP</div>
-            <h2 class="text-2xl font-black mb-2 text-white">HMBD Ad-Free Premium</h2>
+            <h2 class="text-2xl font-black mb-2 text-white">HMDBD Ad-Free Premium</h2>
             <p class="text-textMuted text-xs mb-6">Remove all pop-up ads, enjoy lightning-fast streaming without interruptions, and get direct ad-free video access!</p>
             
-            <a href="https://wa.me/01868461577?text=Hello,%20I%20want%20to%20buy%20HMBD%20Ad-Free%20Premium%20Subscription." target="_blank" class="block w-full bg-gradient-to-r from-green-600 to-emerald-500 text-white py-3 rounded-2xl font-bold text-sm shadow-lg hover:opacity-90 transition mb-3">
+            <a href="https://wa.me/01868461577?text=Hello,%20I%20want%20to%20buy%20HMDBD%20Ad-Free%20Premium%20Subscription." target="_blank" class="block w-full bg-gradient-to-r from-green-600 to-emerald-500 text-white py-3 rounded-2xl font-bold text-sm shadow-lg hover:opacity-90 transition mb-3">
                 💬 Buy VIP via WhatsApp (01868461577)
             </a>
+            <a href="https://www.profitableratecpmnetwork.com/b18x093hnt?key=afd1b74b7627c7962ffef92308d9e308" target="_blank" class="block text-xs text-primary underline mb-3">SmartLink 2 Offer</a>
             <button onclick="closeAdBlockModal()" class="text-xs text-textMuted hover:text-white">Close Window</button>
         </div>
     </div>
@@ -102,7 +115,7 @@
     <div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[100] hidden flex items-center justify-center p-4">
         <div class="glass-panel p-6 rounded-3xl w-full max-w-md relative border border-white/10">
             <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-textMuted hover:text-white">✕</button>
-            <h2 id="modal-title" class="text-xl font-bold mb-4">Sign In to HMBD</h2>
+            <h2 id="modal-title" class="text-xl font-bold mb-4">Sign In to HMDBD</h2>
             <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs text-textMuted mb-1">Email</label>
@@ -115,7 +128,7 @@
                 <button type="submit" id="auth-btn" class="w-full bg-primary text-white py-2.5 rounded-xl font-bold text-sm hover:opacity-90 transition">Sign In</button>
             </form>
             <p id="auth-switch-text" class="text-xs text-textMuted text-center mt-4">
-                New to HMBD? <span onclick="switchAuthMode()" class="text-primary cursor-pointer font-bold">Sign up now</span>
+                New to HMDBD? <span onclick="switchAuthMode()" class="text-primary cursor-pointer font-bold">Sign up now</span>
             </p>
         </div>
     </div>
@@ -128,16 +141,16 @@
             <div class="absolute inset-0 bg-surface animate-pulse"></div>
         </section>
 
-        <!-- Ad Banner -->
+        <!-- New Native Banner Ad -->
         <div class="flex justify-center my-6">
-            <script async="async" data-cfasync="false" src="https://pl31008816.profitableratecpmnetwork.com/8e9094986a453471eab78291c50b779f/invoke.js"></script>
-            <div id="container-8e9094986a453471eab78291c50b779f"></div>
+            <script async="async" data-cfasync="false" src="https://pl31096002.profitableratecpmnetwork.com/23d05cdc3740ad681b03b1ec00d34ff0/invoke.js"></script>
+            <div id="container-23d05cdc3740ad681b03b1ec00d34ff0"></div>
         </div>
 
         <!-- Trending Now Section -->
         <div class="mt-8 px-6 md:px-12">
             <div class="flex justify-between items-center mb-4">
-                <h2 class="text-lg md:text-xl font-bold text-white section-title">Trending Now</h2>
+                <h2 id="section-main-title" class="text-lg md:text-xl font-bold text-white section-title">Trending Now</h2>
                 <button onclick="openAdBlockModal()" class="text-xs text-primary font-semibold flex items-center gap-1 glass-card px-3 py-1 rounded-full border border-primary/30">
                     🚫 Remove Ads (VIP)
                 </button>
@@ -145,15 +158,15 @@
             <div id="trending-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
         </div>
 
-        <!-- HMBD Originals Section -->
-        <div class="mt-12 px-6 md:px-12">
-            <h2 class="text-lg md:text-xl font-bold text-white section-title mb-4">HMBD Originals</h2>
+        <!-- HMDBD Originals Section -->
+        <div id="originals-section-wrapper" class="mt-12 px-6 md:px-12">
+            <h2 class="text-lg md:text-xl font-bold text-white section-title mb-4">HMDBD Originals</h2>
             <div id="originals-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
         </div>
 
         <!-- Auto Load Loader -->
         <div id="loading-indicator" class="text-center mt-8 hidden">
-            <p class="text-textMuted text-sm">Loading more movies automatically...</p>
+            <p class="text-textMuted text-sm">Loading more titles automatically...</p>
         </div>
 
     </main>
@@ -166,12 +179,12 @@
             <a href="#" class="hover:text-white">Terms</a>
             <a href="#" class="hover:text-white">Privacy</a>
         </div>
-        <p>© 2026 HMBD Inc. All rights reserved.</p>
+        <p>© 2026 HMDBD Inc. All rights reserved.</p>
     </footer>
 
-    <!-- Adsterra Scripts -->
-    <script src="https://pl31008814.profitableratecpmnetwork.com/d0/4c/38/d04c388396c722ea1cfeddfbd05afc27.js"></script>
-    <script src="https://pl31008815.profitableratecpmnetwork.com/2d/3c/ef/2d3cef3a5c44c5e6a9c64bf5ce166f69.js"></script>
+    <!-- New Adsterra Popunder & Social Bar -->
+    <script src="https://pl31096003.profitableratecpmnetwork.com/d5/54/f9/d554f952ceea523ab4bda105ce13fba8.js"></script>
+    <script src="https://pl31096004.profitableratecpmnetwork.com/d0/9c/bd/d09cbd2b0d2ebf9cc7a0b02bd54d2aa7.js"></script>
 
     <!-- Firebase SDKs -->
     <script type="module">
@@ -195,11 +208,11 @@
 
         window.openAuthModal = function(mode) {
             isSignUp = (mode === 'signup');
-            document.getElementById('modal-title').innerText = isSignUp ? 'Sign Up for HMBD' : 'Sign In to HMBD';
+            document.getElementById('modal-title').innerText = isSignUp ? 'Sign Up for HMDBD' : 'Sign In to HMDBD';
             document.getElementById('auth-btn').innerText = isSignUp ? 'Sign Up' : 'Sign In';
             document.getElementById('auth-switch-text').innerHTML = isSignUp ? 
                 `Already have an account? <span onclick="openAuthModal('login')" class="text-primary cursor-pointer font-bold">Sign in</span>` :
-                `New to HMBD? <span onclick="openAuthModal('signup')" class="text-primary cursor-pointer font-bold">Sign up now</span>`;
+                `New to HMDBD? <span onclick="openAuthModal('signup')" class="text-primary cursor-pointer font-bold">Sign up now</span>`;
             document.getElementById('auth-modal').classList.remove('hidden');
         }
 
@@ -253,7 +266,7 @@
         });
     </script>
 
-    <!-- TMDB & Infinite Scroll App Logic -->
+    <!-- TMDB & Fully Fixed Navigation/Search App Logic -->
     <script>
         const API_KEY = '93a5c52b939ffbcb3cd561c8a1f8b880';
         const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/original';
@@ -261,15 +274,42 @@
 
         let currentPage = 1;
         let isFetching = false;
-        let currentUrl = `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=en-US`;
+        let currentEndpointType = 'home'; // 'home', 'tv', 'movies', 'search'
+        let currentSearchQuery = '';
 
-        function handleMovieClick(movieId) {
-            const watchLink = `https://vidsrc.me/embed/movie?tmdb=${movieId}`;
-            const smartLink = "https://www.profitableratecpmnetwork.com/hh3ntsst?key=f75560326eef0c5f8b5aacdcba1faa1e";
+        // Category Selection mapping for Browse, TV Shows, Movies
+        function setCategory(type) {
+            currentEndpointType = type;
+            currentPage = 1;
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-bar').classList.add('hidden');
             
-            let hasSeenAd = sessionStorage.getItem('ad_seen_' + movieId);
+            if (type === 'tv') {
+                document.getElementById('section-main-title').innerText = 'Popular TV Shows';
+                document.getElementById('originals-section-wrapper').style.display = 'none';
+            } else if (type === 'movies') {
+                document.getElementById('section-main-title').innerText = 'Popular Movies';
+                document.getElementById('originals-section-wrapper').style.display = 'block';
+            } else {
+                document.getElementById('section-main-title').innerText = 'Trending Now';
+                document.getElementById('originals-section-wrapper').style.display = 'block';
+            }
+
+            document.getElementById('trending-grid').innerHTML = '';
+            document.getElementById('originals-grid').innerHTML = '';
+            fetchContent(1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleMovieClick(id, mediaType = 'movie') {
+            // If it's a TV show, use tv embed structure, otherwise movie
+            const type = mediaType === 'tv' ? 'tv' : 'movie';
+            const watchLink = `https://vidsrc.me/embed/${type}?tmdb=${id}`;
+            const smartLink = "https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102";
+            
+            let hasSeenAd = sessionStorage.getItem('ad_seen_' + id);
             if (!hasSeenAd) {
-                sessionStorage.setItem('ad_seen_' + movieId, 'true');
+                sessionStorage.setItem('ad_seen_' + id, 'true');
                 window.location.href = smartLink;
             } else {
                 window.open(watchLink, '_blank');
@@ -282,21 +322,41 @@
             if(!searchBar.classList.contains('hidden')) document.getElementById('search-input').focus();
         }
 
-        async function fetchMovies(page = 1) {
+        function getApiUrl(page) {
+            if (currentEndpointType === 'search') {
+                return `https://api.themoviedb.org/3/search/multi?api_key=${API_KEY}&query=${encodeURIComponent(currentSearchQuery)}&page=${page}`;
+            } else if (currentEndpointType === 'tv') {
+                return `https://api.themoviedb.org/3/tv/popular?api_key=${API_KEY}&language=en-US&page=${page}`;
+            } else if (currentEndpointType === 'movies') {
+                return `https://api.themoviedb.org/3/movie/top_rated?api_key=${API_KEY}&language=en-US&page=${page}`;
+            } else {
+                // home
+                return `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=en-US&page=${page}`;
+            }
+        }
+
+        async function fetchContent(page = 1) {
             if (isFetching) return;
             isFetching = true;
             document.getElementById('loading-indicator').classList.remove('hidden');
 
             try {
-                const res = await fetch(`${currentUrl}&page=${page}`);
+                const url = getApiUrl(page);
+                const res = await fetch(url);
                 const data = await res.json();
                 
-                if(page === 1 && data.results.length > 0) {
-                    setupHero(data.results[0]);
-                    renderGrid('trending-grid', data.results.slice(1, 6));
-                    renderGrid('originals-grid', data.results.slice(6, 11));
-                } else {
-                    renderGridAppend('trending-grid', data.results);
+                let results = data.results || [];
+                // Filter out entries without posters/backdrops to maintain clean UI
+                results = results.filter(item => item.poster_path);
+
+                if (page === 1 && results.length > 0) {
+                    setupHero(results[0]);
+                    renderGrid('trending-grid', results.slice(1, 6));
+                    if (currentEndpointType === 'home' || currentEndpointType === 'movies') {
+                        renderGrid('originals-grid', results.slice(6, 11));
+                    }
+                } else if (results.length > 0) {
+                    renderGridAppend('trending-grid', results);
                 }
             } catch (err) {
                 console.error(err);
@@ -306,23 +366,27 @@
             }
         }
 
-        function setupHero(movie) {
+        function setupHero(item) {
             const hero = document.getElementById('hero-section');
-            const bg = movie.backdrop_path ? `${IMAGE_BASE_URL}${movie.backdrop_path}` : '';
-            
+            const bg = item.backdrop_path ? `${IMAGE_BASE_URL}${item.backdrop_path}` : '';
+            const title = item.title || item.name || 'Untitled';
+            const releaseDate = item.release_date || item.first_air_date || '';
+            const year = releaseDate ? releaseDate.split('-')[0] : '';
+            const mediaType = item.media_type || (currentEndpointType === 'tv' ? 'tv' : 'movie');
+
             hero.innerHTML = `
                 <div class="absolute inset-0"><img src="${bg}" class="w-full h-full object-cover"></div>
                 <div class="absolute inset-0 hero-gradient"></div>
                 <div class="relative z-10 p-6 md:p-12 max-w-2xl space-y-3">
-                    <span class="text-primary text-xs font-bold tracking-widest uppercase">Featured HMBD Original</span>
-                    <h1 class="text-4xl md:text-6xl font-black text-white">${movie.title}</h1>
+                    <span class="text-primary text-xs font-bold tracking-widest uppercase">Featured HMDBD Selection</span>
+                    <h1 class="text-4xl md:text-6xl font-black text-white">${title}</h1>
                     <div class="flex items-center gap-3 text-xs text-textMuted font-bold">
-                        <span class="text-[#f5c518]">⭐ ${movie.vote_average.toFixed(1)}</span>
-                        <span>${movie.release_date ? movie.release_date.split('-')[0] : ''}</span>
+                        <span class="text-[#f5c518]">⭐ ${item.vote_average ? item.vote_average.toFixed(1) : '0.0'}</span>
+                        <span>${year}</span>
                     </div>
-                    <p class="text-textMuted text-sm md:text-base line-clamp-2">${movie.overview}</p>
+                    <p class="text-textMuted text-sm md:text-base line-clamp-2">${item.overview || ''}</p>
                     <div class="flex gap-3 pt-2">
-                        <button onclick="handleMovieClick('${movie.id}')" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 hover:opacity-90 shadow-lg shadow-primary/30">
+                        <button onclick="handleMovieClick('${item.id}', '${mediaType}')" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 hover:opacity-90 shadow-lg shadow-primary/30">
                             ▶ Play Now
                         </button>
                         <button onclick="openAdBlockModal()" class="glass-card text-white px-6 py-2.5 rounded-full font-bold text-sm border border-white/20 hover:bg-white/10">
@@ -333,21 +397,24 @@
             `;
         }
 
-        function renderGrid(containerId, movies) {
+        function renderGrid(containerId, items) {
             const grid = document.getElementById(containerId);
             grid.innerHTML = '';
-            movies.forEach(movie => {
-                const poster = movie.poster_path ? `${POSTER_BASE_URL}${movie.poster_path}` : '';
-                const year = movie.release_date ? movie.release_date.split('-')[0] : '';
+            items.forEach(item => {
+                const poster = item.poster_path ? `${POSTER_BASE_URL}${item.poster_path}` : '';
+                const title = item.title || item.name || '';
+                const releaseDate = item.release_date || item.first_air_date || '';
+                const year = releaseDate ? releaseDate.split('-')[0] : '';
+                const mediaType = item.media_type || (currentEndpointType === 'tv' ? 'tv' : 'movie');
                 
                 grid.innerHTML += `
-                    <div onclick="handleMovieClick('${movie.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:scale-105 transition duration-300 border border-white/10">
+                    <div onclick="handleMovieClick('${item.id}', '${mediaType}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:scale-105 transition duration-300 border border-white/10">
                         <img src="${poster}" class="w-full aspect-[16/9] object-cover">
                         <div class="p-3">
-                            <h3 class="font-bold text-sm truncate">${movie.title}</h3>
+                            <h3 class="font-bold text-sm truncate">${title}</h3>
                             <div class="flex justify-between items-center text-[11px] text-textMuted mt-1">
                                 <span>${year}</span>
-                                <span class="text-[#f5c518]">⭐ ${movie.vote_average.toFixed(1)}</span>
+                                <span class="text-[#f5c518]">⭐ ${item.vote_average ? item.vote_average.toFixed(1) : '0.0'}</span>
                             </div>
                         </div>
                     </div>
@@ -355,20 +422,23 @@
             });
         }
 
-        function renderGridAppend(containerId, movies) {
+        function renderGridAppend(containerId, items) {
             const grid = document.getElementById(containerId);
-            movies.forEach(movie => {
-                const poster = movie.poster_path ? `${POSTER_BASE_URL}${movie.poster_path}` : '';
-                const year = movie.release_date ? movie.release_date.split('-')[0] : '';
+            items.forEach(item => {
+                const poster = item.poster_path ? `${POSTER_BASE_URL}${item.poster_path}` : '';
+                const title = item.title || item.name || '';
+                const releaseDate = item.release_date || item.first_air_date || '';
+                const year = releaseDate ? releaseDate.split('-')[0] : '';
+                const mediaType = item.media_type || (currentEndpointType === 'tv' ? 'tv' : 'movie');
                 
                 grid.innerHTML += `
-                    <div onclick="handleMovieClick('${movie.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:scale-105 transition duration-300 border border-white/10">
+                    <div onclick="handleMovieClick('${item.id}', '${mediaType}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:scale-105 transition duration-300 border border-white/10">
                         <img src="${poster}" class="w-full aspect-[16/9] object-cover">
                         <div class="p-3">
-                            <h3 class="font-bold text-sm truncate">${movie.title}</h3>
+                            <h3 class="font-bold text-sm truncate">${title}</h3>
                             <div class="flex justify-between items-center text-[11px] text-textMuted mt-1">
                                 <span>${year}</span>
-                                <span class="text-[#f5c518]">⭐ ${movie.vote_average.toFixed(1)}</span>
+                                <span class="text-[#f5c518]">⭐ ${item.vote_average ? item.vote_average.toFixed(1) : '0.0'}</span>
                             </div>
                         </div>
                     </div>
@@ -376,39 +446,40 @@
             });
         }
 
-        async function handleLiveSearch() {
+        let searchTimeout = null;
+        function handleLiveSearch() {
+            clearTimeout(searchTimeout);
             const query = document.getElementById('search-input').value.trim();
+            
             if(!query) {
-                currentUrl = `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=en-US`;
-                currentPage = 1;
-                fetchMovies(1);
+                setCategory('home');
                 return;
             }
-            try {
-                const res = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}`);
-                const data = await res.json();
-                renderGrid('trending-grid', data.results);
+
+            searchTimeout = setTimeout(() => {
+                currentEndpointType = 'search';
+                currentSearchQuery = query;
+                currentPage = 1;
+                document.getElementById('section-main-title').innerText = `Search Results: "${query}"`;
+                document.getElementById('originals-section-wrapper').style.display = 'none';
+                document.getElementById('trending-grid').innerHTML = '';
                 document.getElementById('originals-grid').innerHTML = '';
-            } catch(e) { console.error(e); }
+                fetchContent(1);
+            }, 400);
         }
 
-        function setCategory(cat) {
-            currentUrl = `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=en-US`;
-            currentPage = 1;
-            fetchMovies(1);
-        }
-
-        // Infinite Scroll
+        // Infinite Scroll Auto-load
         window.addEventListener('scroll', () => {
             if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 600) {
                 if (!isFetching) {
                     currentPage++;
-                    fetchMovies(currentPage);
+                    fetchContent(currentPage);
                 }
             }
         });
 
-        fetchMovies(1);
+        // Initialize App on Load
+        fetchContent(1);
     </script>
 </body>
 </html>
