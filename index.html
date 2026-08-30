@@ -4,14 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- SEO Meta Tags for Google Ranking ("HMDBD") -->
+    <!-- Google Search Console Verification Tag -->
+    <meta name="google-site-verification" content="H4mJ97tyRrqapbw3aXNiscb71npw5YnZZqFCHgtwyC0" />
+
+    <!-- SEO Meta Tags -->
     <title>HMDBD - Free Movies, TV Shows & Streaming Platform</title>
     <meta name="description" content="Welcome to HMDBD. Watch and discover the latest trending movies, Hollywood hits, TV shows, and entertainment online for free.">
     <meta name="keywords" content="HMDBD, hmdbd movies, free movie streaming, watch tv shows online, latest hollywood movies, hd movies">
     <meta name="author" content="HMDBD">
     <link rel="canonical" href="https://hmdbd.vercel.app/">
 
-    <!-- Open Graph / Social Media Meta -->
+    <!-- Open Graph Meta -->
     <meta property="og:title" content="HMDBD - Free Movies & TV Shows">
     <meta property="og:description" content="Discover and stream popular movies and TV shows instantly on HMDBD.">
     <meta property="og:type" content="website">
@@ -67,17 +70,17 @@
 </head>
 <body class="bg-background text-textMain antialiased overflow-x-hidden">
 
-    <!-- Top Navigation Bar (Glassmorphism) -->
+    <!-- Top Navigation Bar -->
     <header class="fixed w-full top-0 z-50 glass-panel h-16 flex items-center justify-between px-6 md:px-12">
         <div class="flex items-center gap-8">
             <a href="#" onclick="setCategory('home')" class="text-primary font-black text-2xl tracking-wider cursor-pointer flex items-center gap-2">
                 <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> HMDBD
             </a>
-            <nav class="hidden md:flex gap-6 text-sm text-textMuted font-medium">
+            <nav class="hidden md:flex gap-6 text-sm text-textMuted font-medium items-center">
                 <span onclick="setCategory('home')" class="cursor-pointer hover:text-white transition">Browse</span>
                 <span onclick="setCategory('tv')" class="cursor-pointer hover:text-white transition">TV Shows</span>
                 <span onclick="setCategory('movies')" class="cursor-pointer hover:text-white transition">Movies</span>
-                <a href="https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102" target="_blank" class="cursor-pointer text-primary font-bold hover:underline">SmartLink 1</a>
+                <span onclick="openSmartLinkModal()" class="cursor-pointer text-primary font-bold hover:underline bg-primary/10 px-3 py-1 rounded-full border border-primary/20 animate-pulse">🔗 SmartLink</span>
                 <span onclick="openAdBlockModal()" class="cursor-pointer text-primary font-bold hover:underline">🚫 Ad-Free VIP</span>
             </nav>
         </div>
@@ -95,6 +98,26 @@
         <input type="text" id="search-input" oninput="handleLiveSearch()" placeholder="Search movies, TV shows..." class="w-full bg-[#07070a]/80 text-white px-4 py-2.5 rounded-xl focus:outline-none focus:border-primary border border-white/10 text-sm">
     </div>
 
+    <!-- SmartLink Action Modal (Beautiful Box for Users) -->
+    <div id="smartlink-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[120] hidden flex items-center justify-center p-4">
+        <div class="glass-panel p-8 rounded-3xl w-full max-w-md relative text-center border border-primary/30 shadow-2xl shadow-primary/20 space-y-4">
+            <button onclick="closeSmartLinkModal()" class="absolute top-4 right-4 text-textMuted hover:text-white">✕</button>
+            <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto text-primary text-2xl font-bold">🚀</div>
+            <h2 class="text-2xl font-black text-white">SmartLink Access Hub</h2>
+            <p class="text-textMuted text-xs">Unlock unlimited fast streaming servers and watch videos completely ad-free using our verified links below!</p>
+            
+            <div class="space-y-3 pt-2">
+                <a href="https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102" target="_blank" class="block w-full bg-primary text-white py-3 rounded-2xl font-bold text-sm shadow-lg hover:opacity-90 transition">
+                    🔗 Click Here for SmartLink 1
+                </a>
+                <a href="https://www.profitableratecpmnetwork.com/b18x093hnt?key=afd1b74b7627c7962ffef92308d9e308" target="_blank" class="block w-full bg-[#222] border border-white/20 text-white py-3 rounded-2xl font-bold text-sm hover:bg-white/10 transition">
+                    🔗 Click Here for SmartLink 2
+                </a>
+            </div>
+            <button onclick="closeSmartLinkModal()" class="text-xs text-textMuted hover:text-white pt-2">Close Window</button>
+        </div>
+    </div>
+
     <!-- Ad-Block / VIP Premium Modal -->
     <div id="adblock-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[110] hidden flex items-center justify-center p-4">
         <div class="glass-panel p-8 rounded-3xl w-full max-w-md relative text-center border border-primary/30 shadow-2xl shadow-primary/20">
@@ -106,7 +129,6 @@
             <a href="https://wa.me/01868461577?text=Hello,%20I%20want%20to%20buy%20HMDBD%20Ad-Free%20Premium%20Subscription." target="_blank" class="block w-full bg-gradient-to-r from-green-600 to-emerald-500 text-white py-3 rounded-2xl font-bold text-sm shadow-lg hover:opacity-90 transition mb-3">
                 💬 Buy VIP via WhatsApp (01868461577)
             </a>
-            <a href="https://www.profitableratecpmnetwork.com/b18x093hnt?key=afd1b74b7627c7962ffef92308d9e308" target="_blank" class="block text-xs text-primary underline mb-3">SmartLink 2 Offer</a>
             <button onclick="closeAdBlockModal()" class="text-xs text-textMuted hover:text-white">Close Window</button>
         </div>
     </div>
@@ -141,7 +163,7 @@
             <div class="absolute inset-0 bg-surface animate-pulse"></div>
         </section>
 
-        <!-- New Native Banner Ad -->
+        <!-- Native Banner Ad -->
         <div class="flex justify-center my-6">
             <script async="async" data-cfasync="false" src="https://pl31096002.profitableratecpmnetwork.com/23d05cdc3740ad681b03b1ec00d34ff0/invoke.js"></script>
             <div id="container-23d05cdc3740ad681b03b1ec00d34ff0"></div>
@@ -151,9 +173,14 @@
         <div class="mt-8 px-6 md:px-12">
             <div class="flex justify-between items-center mb-4">
                 <h2 id="section-main-title" class="text-lg md:text-xl font-bold text-white section-title">Trending Now</h2>
-                <button onclick="openAdBlockModal()" class="text-xs text-primary font-semibold flex items-center gap-1 glass-card px-3 py-1 rounded-full border border-primary/30">
-                    🚫 Remove Ads (VIP)
-                </button>
+                <div class="flex gap-2">
+                    <button onclick="openSmartLinkModal()" class="text-xs text-primary font-semibold flex items-center gap-1 glass-card px-3 py-1 rounded-full border border-primary/30">
+                        🔗 SmartLink Hub
+                    </button>
+                    <button onclick="openAdBlockModal()" class="text-xs text-primary font-semibold flex items-center gap-1 glass-card px-3 py-1 rounded-full border border-primary/30">
+                        🚫 Remove Ads (VIP)
+                    </button>
+                </div>
             </div>
             <div id="trending-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
         </div>
@@ -175,6 +202,7 @@
     <footer class="glass-panel mt-20 border-t border-white/10 py-10 px-6 md:px-12 text-textMuted text-xs flex flex-col md:flex-row justify-between items-center gap-4">
         <div class="flex gap-6">
             <a href="#" class="hover:text-white">About</a>
+            <a href="#" onclick="openSmartLinkModal()" class="text-primary font-bold hover:underline">SmartLinks</a>
             <a href="#" onclick="openAdBlockModal()" class="text-primary font-bold hover:underline">Ad-Free VIP</a>
             <a href="#" class="hover:text-white">Terms</a>
             <a href="#" class="hover:text-white">Privacy</a>
@@ -182,7 +210,7 @@
         <p>© 2026 HMDBD Inc. All rights reserved.</p>
     </footer>
 
-    <!-- New Adsterra Popunder & Social Bar -->
+    <!-- Adsterra Popunder & Social Bar -->
     <script src="https://pl31096003.profitableratecpmnetwork.com/d5/54/f9/d554f952ceea523ab4bda105ce13fba8.js"></script>
     <script src="https://pl31096004.profitableratecpmnetwork.com/d0/9c/bd/d09cbd2b0d2ebf9cc7a0b02bd54d2aa7.js"></script>
 
@@ -228,6 +256,14 @@
             document.getElementById('adblock-modal').classList.add('hidden');
         }
 
+        window.openSmartLinkModal = function() {
+            document.getElementById('smartlink-modal').classList.remove('hidden');
+        }
+
+        window.closeSmartLinkModal = function() {
+            document.getElementById('smartlink-modal').classList.add('hidden');
+        }
+
         window.handleAuthSubmit = async function(e) {
             e.preventDefault();
             const email = document.getElementById('auth-email').value;
@@ -266,7 +302,7 @@
         });
     </script>
 
-    <!-- TMDB & Fully Fixed Navigation/Search App Logic -->
+    <!-- TMDB & App Logic -->
     <script>
         const API_KEY = '93a5c52b939ffbcb3cd561c8a1f8b880';
         const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/original';
@@ -274,10 +310,9 @@
 
         let currentPage = 1;
         let isFetching = false;
-        let currentEndpointType = 'home'; // 'home', 'tv', 'movies', 'search'
+        let currentEndpointType = 'home'; 
         let currentSearchQuery = '';
 
-        // Category Selection mapping for Browse, TV Shows, Movies
         function setCategory(type) {
             currentEndpointType = type;
             currentPage = 1;
@@ -302,7 +337,6 @@
         }
 
         function handleMovieClick(id, mediaType = 'movie') {
-            // If it's a TV show, use tv embed structure, otherwise movie
             const type = mediaType === 'tv' ? 'tv' : 'movie';
             const watchLink = `https://vidsrc.me/embed/${type}?tmdb=${id}`;
             const smartLink = "https://www.profitableratecpmnetwork.com/xxfn6fg10?key=9c83f364401eaf30792f6057fce42102";
@@ -330,7 +364,6 @@
             } else if (currentEndpointType === 'movies') {
                 return `https://api.themoviedb.org/3/movie/top_rated?api_key=${API_KEY}&language=en-US&page=${page}`;
             } else {
-                // home
                 return `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=en-US&page=${page}`;
             }
         }
@@ -346,7 +379,6 @@
                 const data = await res.json();
                 
                 let results = data.results || [];
-                // Filter out entries without posters/backdrops to maintain clean UI
                 results = results.filter(item => item.poster_path);
 
                 if (page === 1 && results.length > 0) {
@@ -385,12 +417,12 @@
                         <span>${year}</span>
                     </div>
                     <p class="text-textMuted text-sm md:text-base line-clamp-2">${item.overview || ''}</p>
-                    <div class="flex gap-3 pt-2">
+                    <div class="flex flex-wrap gap-3 pt-2">
                         <button onclick="handleMovieClick('${item.id}', '${mediaType}')" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 hover:opacity-90 shadow-lg shadow-primary/30">
                             ▶ Play Now
                         </button>
-                        <button onclick="openAdBlockModal()" class="glass-card text-white px-6 py-2.5 rounded-full font-bold text-sm border border-white/20 hover:bg-white/10">
-                            🚫 Go Ad-Free
+                        <button onclick="openSmartLinkModal()" class="glass-card text-white px-6 py-2.5 rounded-full font-bold text-sm border border-primary/40 hover:bg-primary/20">
+                            🔗 SmartLink Server
                         </button>
                     </div>
                 </div>
